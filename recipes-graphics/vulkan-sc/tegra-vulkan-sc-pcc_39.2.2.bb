@@ -14,16 +14,16 @@ SRC_URI[main.sha256sum] = "2dd733c4f8bd2f806c91e53cb32e2e16fe352da68130325e4fa31
 
 S = "${UNPACKDIR}/${BP}"
 
-do_configure[noexec] = True
-do_compile[noexec] = True
+do_configure[noexec] = "1"
+do_compile[noexec] = "1"
 
 do_install() {
     install -d ${D}${bindir}
     install -m 0755 ${S}/usr/bin/pcc ${D}${bindir}/
 }
 
-INHIBIT_PACKAGE_STRIP = True
-INHIBIT_PACKAGE_DEBUG_SPLIT = True
+INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 
 FILES:${PN} = "${bindir}/pcc"
 PACKAGE_ARCH = "${L4T_BSP_PKGARCH}"

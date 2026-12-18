@@ -29,4 +29,4 @@ do_install() {
 }
 
 PACKAGE_ARCH = "${TEGRA_PKGARCH}"
-ALLOW_EMPTY:${PN} = True
+ALLOW_EMPTY:${PN} = "1"

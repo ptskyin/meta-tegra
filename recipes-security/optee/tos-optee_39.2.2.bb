@@ -22,7 +22,7 @@ DEPENDS:append:tegra264 = " l4t-atf-tools-native"
 
 S = "${UNPACKDIR}/optee"
 
-do_configure[noexec] = True
+do_configure[noexec] = "1"
 
 gen_tos_image() {
     bbfatal "Unknown platform"
@@ -46,7 +46,7 @@ do_compile() {
     gen_tos_image
 }
 
-do_install[noexec] = True
+do_install[noexec] = "1"
 
 deploy_atf() {
     :

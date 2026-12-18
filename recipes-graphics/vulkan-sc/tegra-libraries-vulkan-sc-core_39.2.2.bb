@@ -20,8 +20,8 @@ SRC_URI[main.sha256sum] = "${MAINSUM}"
 
 S = "${UNPACKDIR}/${BP}"
 
-do_configure[noexec] = True
-do_compile[noexec] = True
+do_configure[noexec] = "1"
+do_compile[noexec] = "1"
 
 do_install:tegra234() {
     install -d ${D}${libdir}
@@ -42,9 +42,9 @@ do_install:tegra264() {
 FILES_SOLIBSDEV = ""
 SOLIBS = ".so*"
 
-INHIBIT_PACKAGE_STRIP = True
-INHIBIT_SYSROOT_STRIP = True
-INHIBIT_PACKAGE_DEBUG_SPLIT = True
+INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 INSANE_SKIP = "dev-so ldflags"
 RDEPENDS:${PN} += "tegra-libraries-core tegra-libraries-eglcore tegra-libraries-nvsci"
 

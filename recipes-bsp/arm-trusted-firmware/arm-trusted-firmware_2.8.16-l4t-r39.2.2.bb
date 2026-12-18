@@ -4,17 +4,17 @@ for Armv7-A and Armv8-A, including a Secure Monitor executing at Exception Level
 
 require arm-trusted-firmware-2.8.16-l4t-r39.2.2.inc
 
-INHIBIT_DEFAULT_DEPS = True
+INHIBIT_DEFAULT_DEPS = "1"
 DEPENDS:append = " virtual/cross-cc dtc-native l4t-atf-tools-native"
 
 COMPATIBLE_MACHINE = "(tegra264)"
 
 TOOLCHAIN = "gcc"
 
-CFLAGS[unexport] = True
-LDFLAGS[unexport] = True
-AS[unexport] = True
-LD[unexport] = True
+CFLAGS[unexport] = "1"
+LDFLAGS[unexport] = "1"
+AS[unexport] = "1"
+LD[unexport] = "1"
 
 TARGET_SOC = "UNKNOWN"
 TARGET_SOC:tegra264 = "t264"
@@ -44,7 +44,7 @@ EXTRA_OEMAKE = 'BUILD_BASE=${B} CROSS_COMPILE="${TARGET_PREFIX}" PLAT=tegra ${TA
 	        DEBUG=${ATF_DEBUG} LOG_LEVEL=${ATF_LOG_LEVEL} V=1 TARGET_SOC=${TARGET_SOC} \
 	        ${BUILDTIMESTAMP} ${BUILD_STRING}'
 
-do_configure[noexec] = True
+do_configure[noexec] = "1"
 
 do_compile() {
 	oe_runmake -C ${S} all
@@ -60,6 +60,6 @@ do_install() {
 	install -m 0644 ${B}/tegra/${TARGET_SOC}/release/bl31.fip ${D}${datadir}/trusted-os/
 }
 
-ALLOW_EMPTY:${PN} = True
+ALLOW_EMPTY:${PN} = "1"
 FILES:${PN}-dev = "${datadir}/trusted-os"
 PACKAGE_ARCH = "${SOC_FAMILY_PKGARCH}"

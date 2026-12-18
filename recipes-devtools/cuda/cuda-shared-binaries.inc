@@ -99,7 +99,7 @@ FILES:${PN}-dev += "${prefix}/local/cuda-${CUDA_VERSION}/extras ${prefix}/local/
                     ${prefix}/local/cuda-${CUDA_VERSION}/${baselib}/*${SOLIBSDEV}"
 FILES:${PN}-staticdev += "${prefix}/local/cuda-${CUDA_VERSION}/${baselib}/*.a"
 RDEPENDS:${PN}-dev = "${PN}-stubs"
-ALLOW_EMPTY:${PN}-stubs = True
+ALLOW_EMPTY:${PN}-stubs = "1"
 EXCLUDE_PACKAGES_FROM_SHLIBS = "${PN}-stubs"
 INSANE_SKIP:${PN} = "ldflags libdir"
 INSANE_SKIP:${PN}-dev = "ldflags libdir dev-elf"

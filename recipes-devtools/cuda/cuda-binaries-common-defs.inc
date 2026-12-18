@@ -18,9 +18,9 @@ def cuda_deb_pkg_arch(d):
     bb.warn("unrecognized HOST_ARCH %s, defaulting to arm64" % arch)
     return 'arm64'
 
-INHIBIT_PACKAGE_STRIP = True
-INHIBIT_PACKAGE_DEBUG_SPLIT = True
-INHIBIT_SYSROOT_STRIP = True
+INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_SYSROOT_STRIP = "1"
 
 CVE_PRODUCT = "nvidia:cuda_toolkit"
 CVE_VERSION = "${CUDA_VERSION}"

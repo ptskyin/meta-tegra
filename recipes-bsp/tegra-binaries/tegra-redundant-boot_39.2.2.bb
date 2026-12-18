@@ -7,7 +7,7 @@ SRC_URI = "\
     file://nv_update_verifier.service \
 "
 
-INHIBIT_DEFAULT_DEPS = True
+INHIBIT_DEFAULT_DEPS = "1"
 COMPATIBLE_MACHINE = "(tegra)"
 PR = "r1"
 
@@ -22,7 +22,7 @@ do_install() {
 
 inherit update-rc.d systemd
 
-ALLOW_EMPTY:${PN} = True
+ALLOW_EMPTY:${PN} = "1"
 INITSCRIPT_PACKAGES = "${PN}"
 INITSCRIPT_NAME = "nv_update_verifier"
 SYSTEMD_PACKAGES = "${PN}"

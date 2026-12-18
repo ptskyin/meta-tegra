@@ -2,7 +2,7 @@ require recipes-bsp/tegra-binaries/tegra-binaries-${PV}.inc
 require recipes-bsp/tegra-binaries/tegra-shared-binaries.inc
 
 COMPATIBLE_MACHINE = "(tegra)"
-INHIBIT_DEFAULT_DEPS = True
+INHIBIT_DEFAULT_DEPS = "1"
 
 PROVIDES = "edk2-nvidia-standalone-mm"
 

@@ -22,16 +22,16 @@ inherit features_check
 
 REQUIRED_DISTRO_FEATURES = "opengl"
 
-do_fetch[noexec] = True
-do_unpack[noexec] = True
-do_patch[noexec] = True
-do_configure[noexec] = True
-do_compile[noexec] = True
-do_install[noexec] = True
+do_fetch[noexec] = "1"
+do_unpack[noexec] = "1"
+do_patch[noexec] = "1"
+do_configure[noexec] = "1"
+do_compile[noexec] = "1"
+do_install[noexec] = "1"
 
 COMPATIBLE_MACHINE = "(tegra)"
 PACKAGE_ARCH = "${TEGRA_PKGARCH}"
 
 PACKAGES = "${PN} ${PN}-dev"
-ALLOW_EMPTY:${PN} = True
+ALLOW_EMPTY:${PN} = "1"
 RDEPENDS:${PN} = "${PLUGINS}"

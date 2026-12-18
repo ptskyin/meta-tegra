@@ -1,6 +1,6 @@
 inherit cross
 
-INHIBIT_DEFAULT_DEPS = True
+INHIBIT_DEFAULT_DEPS = "1"
 EXTRADEPENDS = ""
 DEPENDS = "virtual/cross-binutils ${EXTRADEPENDS} ${NATIVEDEPS}"
 PROVIDES = "virtual/cross-cuda-gcc virtual/cross-cuda-g++"
@@ -68,7 +68,7 @@ do_compile () {
 	(cd ${B}/${TARGET_SYS}/libgcc; oe_runmake enable-execute-stack.c unwind.h md-unwind-support.h sfp-machine.h gthr-default.h)
 }
 
-INHIBIT_PACKAGE_STRIP = True
+INHIBIT_PACKAGE_STRIP = "1"
 
 # Compute how to get from libexecdir to bindir in python (easier than shell)
 BINRELPATH = "${@os.path.relpath(d.expand("${STAGING_DIR_NATIVE}${prefix_native}/bin/${TARGET_SYS}"), d.expand("${libexecdir}/gcc/${TARGET_SYS}/${BINV}"))}"
@@ -118,11 +118,11 @@ do_install () {
 
 }
 
-do_package[noexec] = True
-do_packagedata[noexec] = True
-do_package_write_ipk[noexec] = True
-do_package_write_rpm[noexec] = True
-do_package_write_deb[noexec] = True
+do_package[noexec] = "1"
+do_packagedata[noexec] = "1"
+do_package_write_ipk[noexec] = "1"
+do_package_write_rpm[noexec] = "1"
+do_package_write_deb[noexec] = "1"
 
 inherit chrpath
 

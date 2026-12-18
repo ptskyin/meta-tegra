@@ -22,13 +22,13 @@ NV_OPTEE_PRIVATE_PREBUILT:tegra264 = "${S}/prebuilt/${OPTEE_NV_PLATFORM}/libopte
 S = "${UNPACKDIR}/optee_os"
 B = "${WORKDIR}/build"
 
-CFLAGS[unexport] = True
-LDFLAGS[unexport] = True
-CPPFLAGS[unexport] = True
-AS[unexport] = True
-LD[unexport] = True
+CFLAGS[unexport] = "1"
+LDFLAGS[unexport] = "1"
+CPPFLAGS[unexport] = "1"
+AS[unexport] = "1"
+LD[unexport] = "1"
 
-do_configure[noexec] = True
+do_configure[noexec] = "1"
 
 EXTRA_OEMAKE += "\
     PLATFORM=${OPTEEMACHINE} \
@@ -37,7 +37,7 @@ EXTRA_OEMAKE += "\
     CROSS_COMPILE_ta_${OPTEE_ARCH}=${HOST_PREFIX} \
     ${@' NV_CCC_PREBUILT=${NV_CCC_PREBUILT}' if d.getVar('NV_CCC_PREBUILT') else ''} \
     ${@' NV_OPTEE_PRIVATE_PREBUILT=${NV_OPTEE_PRIVATE_PREBUILT}' if d.getVar('NV_OPTEE_PRIVATE_PREBUILT') else ''} \
-    ${@d.getVar('FTPM_CFG') if d.getBool('OPTEE_ENABLE_FTPM') else ''} \
+    ${@d.getVar('FTPM_CFG') if d.getVar('OPTEE_ENABLE_FTPM') == '1' else ''} \
 "
 
 do_compile() {
@@ -45,7 +45,7 @@ do_compile() {
 }
 do_compile[cleandirs] = "${B}"
 
-INHIBIT_PACKAGE_STRIP = True
-INHIBIT_SYSROOT_STRIP = True
+INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = "1"
 
 require optee-cve.inc

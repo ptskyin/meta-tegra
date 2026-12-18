@@ -18,4 +18,4 @@ do_install() {
 }
 
 PACKAGES = "${PN}-dev ${PN}"
-ALLOW_EMPTY:${PN} = True
+ALLOW_EMPTY:${PN} = "1"

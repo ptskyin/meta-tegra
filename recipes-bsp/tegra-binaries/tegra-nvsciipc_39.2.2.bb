@@ -8,7 +8,7 @@ SRC_URI = "\
     file://61-nvsciipc.rules \
 "
 
-INHIBIT_DEFAULT_DEPS = True
+INHIBIT_DEFAULT_DEPS = "1"
 COMPATIBLE_MACHINE = "(tegra)"
 
 S = "${UNPACKDIR}"
